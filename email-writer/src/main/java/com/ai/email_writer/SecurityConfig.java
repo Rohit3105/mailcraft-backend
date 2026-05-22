@@ -30,7 +30,7 @@ public class SecurityConfig {
                     corsConfig.setAllowedOrigins(List.of(
                             "http://localhost:5173",
                             "http://localhost:5174",
-                            "https://mailcraft-frontend-gamma.vercel.app"
+                            "https://mailcraft-frontend.onrender.com"
                     ));
                     corsConfig.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
                     corsConfig.setAllowedHeaders(List.of("*"));
