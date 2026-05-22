@@ -15,7 +15,7 @@ import java.util.List;
 
 @Configuration
 @EnableWebSecurity
-@AllArgsConstructor // This handles the injection of JwtFilter for you
+@AllArgsConstructor
 public class SecurityConfig {
 
     private final JwtFilter jwtFilter;
@@ -26,23 +26,24 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .cors(cors -> cors.configurationSource(request -> {
                     var corsConfig = new CorsConfiguration();
-                    // These origins allow your React app to communicate with your Java backend
-                    corsConfig.setAllowedOrigins(List.of("http://localhost:5173", "http://localhost:5174"));
+                    // ALLOW BOTH LOCALHOST AND VERCEL
+                    corsConfig.setAllowedOrigins(List.of(
+                            "http://localhost:5173",
+                            "http://localhost:5174",
+                            "https://mailcraft-frontend-gamma.vercel.app"
+                    ));
                     corsConfig.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
                     corsConfig.setAllowedHeaders(List.of("*"));
                     corsConfig.setAllowCredentials(true);
                     return corsConfig;
                 }))
                 .authorizeHttpRequests(auth -> auth
-                        // Public endpoints: Anyone can generate an email or register/login
                         .requestMatchers("/api/email/generate", "/api/auth/**").permitAll()
-                        // Protected endpoint: Only logged-in users can see their cloud history
                         .requestMatchers("/api/email/history").authenticated()
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
 
-        // This line tells Spring to run your JWT check BEFORE the standard login check
         http.addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
