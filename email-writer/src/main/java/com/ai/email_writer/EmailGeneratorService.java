@@ -32,7 +32,7 @@ public class EmailGeneratorService {
         this.emailRepository = emailRepository;
 
         // Define the Rate Limit: 5 permits per 1 minute
-        Bandwidth limit = Bandwidth.classic(5, Refill.intervally(5, Duration.ofMinutes(1)));
+        Bandwidth limit = Bandwidth.classic(50, Refill.intervally(50, Duration.ofMinutes(1)));
         this.bucket = Bucket.builder().addLimit(limit).build();
     }
 
