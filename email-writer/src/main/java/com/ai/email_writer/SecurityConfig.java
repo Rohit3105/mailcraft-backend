@@ -38,7 +38,7 @@ public class SecurityConfig {
                     return corsConfig;
                 }))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/email/generate", "/api/auth/**").permitAll()
+                        .requestMatchers("/api/email/generate", "/api/auth/**", "/error").permitAll()
                         .requestMatchers("/api/email/history").authenticated()
                         .anyRequest().authenticated()
                 )
