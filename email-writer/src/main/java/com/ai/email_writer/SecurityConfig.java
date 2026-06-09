@@ -28,9 +28,10 @@ public class SecurityConfig {
                     var corsConfig = new CorsConfiguration();
                     // ALLOW BOTH LOCALHOST AND VERCEL
                     corsConfig.setAllowedOrigins(List.of(
-                            "http://localhost:5173",
-                            "http://localhost:5174",
-                            "https://mailcraft-frontend.onrender.com"
+                            "http://localhost:5173",                            // For your local testing
+                            "https://mailcraft-frontend-axsf.onrender.com",     // Your old Render link
+                            "https://rohitmail.tech",                           // <-- ADD THIS
+                            "https://www.rohitmail.tech"                        // <-- AND ADD THIS
                     ));
                     corsConfig.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
                     corsConfig.setAllowedHeaders(List.of("*"));
